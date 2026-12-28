@@ -17,7 +17,7 @@ import os
 # #################################################################################
 # Exit Codes
 # Exit Code   0: No Earthquake happened
-# Exit Code   1: 1 EQ  happened -> launch Step4/5
+# Exit Code   1: 1 EQ  happened -> launch Step 4/5
 # Exit Code   n: n EQs happened -> launch Step 4/5 with max magnitude EQ, send mail
 # Exit Code 255: Some error happened, send email to check script 
 # #################################################################################
@@ -53,7 +53,7 @@ try:
                             minlatitude=41.9,
                             maxlatitude=43.8,
                             #eventtype="earthquake",
-                            minmagnitude=4.0,
+                            minmagnitude=6.1,
                             orderby="magnitude")
 except FDSNNoDataException:
     print(f"{t}:No EQ reported since {timeframe}")
