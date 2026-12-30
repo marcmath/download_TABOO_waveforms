@@ -38,12 +38,11 @@ timeframe= t-(timeframe_hours*3600)
 # connect to client
 client = Client("https://www.seismicportal.eu")
 
-# try general event list
-cat = client.get_events(starttime=timeframe)
-#cat.plot(projection="global")
-#cat.plot()
-
 try:
+    # for testing only: uncomment and plot all events in the timeframe
+    #cat = client.get_events(starttime=timeframe)
+    #cat.plot(projection="global")
+    #cat.plot()
     # #################################################################
     # catch events in the area (AltoTiberina, adjust for other areas)
     # #################################################################
@@ -89,7 +88,7 @@ print(cat[0]) # EQ with highest magnitude
 os.system(f"rm -f TABOO_waveforms/*.mseed")
 os.system(f"rm -f TABOO_waveforms/*.xml")
 # call download_TABOO_waveforms.py with eq_time, output_folder and duration
-os.system(f"python3 download_TABOO_waveforms.py {eq_time} TABOO_waveforms 60 ")
+os.system(f"python3 download_TABOO_waveforms.py {eq_time} TABOO_waveforms 100 ")
 
 
 
