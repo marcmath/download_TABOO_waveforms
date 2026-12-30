@@ -28,6 +28,8 @@ conda activate DTGeoWF_Step4_env
 cronPath=/home/christadler/githubclones/download_TABOO_waveforms
 logfile=$cronPath/DTGeoWF_Step4_detect_event.log
 errfile=$cronPath/DTGeoWF_Step4_detect_event.err
+# cron starts in $HOME; all relative paths in detect_event.py refer to this directory
+cd "$cronPath" || exit 1
 python3 $cronPath/detect_event.py >> $logfile 2>> $errfile
 
 exit_code=$?
