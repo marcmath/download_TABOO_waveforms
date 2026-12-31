@@ -30,7 +30,7 @@ logfile=$cronPath/DTGeoWF_Step4_detect_event.log
 errfile=$cronPath/DTGeoWF_Step4_detect_event.err
 # cron starts in $HOME; all relative paths in detect_event.py refer to this directory
 cd "$cronPath" || exit 1
-python3 $cronPath/detect_event.py >> $logfile 2>> $errfile
+python3 -u $cronPath/detect_event.py >> $logfile 2>> $errfile
 
 exit_code=$?
 utcdate=$(date -u +"%Y-%m-%dT%H:%M:%S")
